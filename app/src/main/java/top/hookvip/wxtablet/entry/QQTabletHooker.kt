@@ -7,6 +7,7 @@ import com.highcapable.yukihookapi.hook.factory.method
 import com.highcapable.yukihookapi.hook.factory.toClass
 import com.highcapable.yukihookapi.hook.log.YLog
 import com.highcapable.yukihookapi.hook.factory.toClassOrNull
+import top.hookvip.wxtablet.BuildConfig
 import top.hookvip.wxtablet.config.ModuleConfig
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicBoolean
@@ -64,8 +65,8 @@ object QQTabletHooker : YukiBaseHooker() {
         // 注入不上时 QQSettingsEntry 的悬浮按钮会在设置页兜底。
         installSettingsEntry()
 
-        if (!ModuleConfig.qqTabletEnabled) {
-            YLog.warn("QQTablet: tablet mode disabled by settings, shield only")
+        if (!ModuleConfig.qqTabletEnabled || ModuleConfig.stripTabletMode || BuildConfig.FLAVOR == "nopad") {
+            YLog.warn("QQTablet: tablet mode disabled (enabled=${ModuleConfig.qqTabletEnabled}, strip=${ModuleConfig.stripTabletMode}, flavor=${BuildConfig.FLAVOR}), shield only")
             return
         }
 

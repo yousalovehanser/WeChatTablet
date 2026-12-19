@@ -32,6 +32,11 @@ android {
             dimension = "target"
             applicationIdSuffix = ".combined"
         }
+        // 去平板版：不含平板伪装，只保留设置入口 / 设备指纹替换 / 风控对抗
+        create("nopad") {
+            dimension = "target"
+            applicationIdSuffix = ".nopad"
+        }
     }
     buildTypes {
         release {

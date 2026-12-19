@@ -34,6 +34,7 @@ object ModuleConfig {
     const val KEY_HIDDEN_PACKAGES = "extra_hidden_packages"
     const val KEY_LOG_LIMIT = "log_limit"
     const val KEY_QQ_SETTINGS_ENTRY = "qq_settings_entry"
+    const val KEY_STRIP_TABLET = "strip_tablet_mode"
     const val KEY_OWN_SPOOF_ENABLED = "own_spoof_enabled"
     const val KEY_OWN_SPOOF_USER_ID = "own_spoof_user_id"
     const val KEY_OWN_SPOOF_GUID = "own_spoof_guid_hex"
@@ -55,6 +56,7 @@ object ModuleConfig {
     const val DEF_LOG_LIMIT = 400
     const val DEF_QQ_SETTINGS_ENTRY = true
     // 本机（自己设备，默认主 QQ user 0）设备指纹替换：默认关闭，值与分身默认值区分开
+    const val DEF_STRIP_TABLET = false
     const val DEF_OWN_SPOOF_ENABLED = false
     const val DEF_OWN_SPOOF_USER_ID = 0
     const val DEF_OWN_SPOOF_GUID = "8d4e6f1a2b3c4d5e6f7a8b9c0d1e2f3a"
@@ -75,6 +77,7 @@ object ModuleConfig {
     @Volatile var extraHiddenPackages: List<String> = emptyList()
     @Volatile var logLimit: Int = DEF_LOG_LIMIT
     @Volatile var qqSettingsEntryEnabled: Boolean = DEF_QQ_SETTINGS_ENTRY
+    @Volatile var stripTabletMode: Boolean = DEF_STRIP_TABLET
     @Volatile var ownSpoofEnabled: Boolean = DEF_OWN_SPOOF_ENABLED
     @Volatile var ownSpoofUserId: Int = DEF_OWN_SPOOF_USER_ID
     @Volatile var ownSpoofGuidHex: String = DEF_OWN_SPOOF_GUID
@@ -166,6 +169,7 @@ object ModuleConfig {
             .filter { it.isNotEmpty() }
         logLimit = values.int(KEY_LOG_LIMIT, DEF_LOG_LIMIT).coerceIn(0, 100000)
         qqSettingsEntryEnabled = values.bool(KEY_QQ_SETTINGS_ENTRY, DEF_QQ_SETTINGS_ENTRY)
+        stripTabletMode = values.bool(KEY_STRIP_TABLET, DEF_STRIP_TABLET)
         ownSpoofEnabled = values.bool(KEY_OWN_SPOOF_ENABLED, DEF_OWN_SPOOF_ENABLED)
         ownSpoofUserId = values.int(KEY_OWN_SPOOF_USER_ID, DEF_OWN_SPOOF_USER_ID).coerceAtLeast(0)
         ownSpoofGuidHex = values.str(KEY_OWN_SPOOF_GUID, DEF_OWN_SPOOF_GUID).validGuidOr(DEF_OWN_SPOOF_GUID)

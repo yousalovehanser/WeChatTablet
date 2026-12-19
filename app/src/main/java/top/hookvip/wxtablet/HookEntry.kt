@@ -27,15 +27,18 @@ class HookEntry : IYukiHookXposedInit {
         // QQ authentication runs in a separate :MSF process. Each injected process
         // needs its own hooker instance; restricting initialization to the first
         // application process silently leaves MSF with no tablet identity hook.
+        val tabletBuild = BuildConfig.FLAVOR != "nopad"
+        val tabletWanted = !ModuleConfig.stripTabletMode
         when (packageName) {
             "com.tencent.mm" -> if (isFirstApplication) {
-                if (ModuleConfig.wechatTabletEnabled) loadHooker(TabletHooker)
-                else YLog.warn("WeChatTablet: disabled by settings")
+                if (tabletBuild && tabletWanted && ModuleConfig.wechatTabletEnabled) loadHooker(TabletHooker)
+                else YLog.warn("WeChatTablet: tablet hook skipped (nopadBuild=$tabletBuild, strip=${ModuleConfig.stripTabletMode}, enabled=${ModuleConfig.wechatTabletEnabled})")
             }
             // QQ authentication runs in a separate :MSF process, so load the QQ
             // hooker in every matching process, including the login service.
             "com.tencent.mobileqq" -> {
-                if (ModuleConfig.qqTabletEnabled || ModuleConfig.qqShieldEnabled || ModuleConfig.identitySpoofEnabled || ModuleConfig.ownSpoofEnabled) loadHooker(QQTabletHooker)
+                val wantTablet = tabletBuild && tabletWanted && ModuleConfig.qqTabletEnabled
+                if (wantTablet || ModuleConfig.qqShieldEnabled || ModuleConfig.identitySpoofEnabled || ModuleConfig.ownSpoofEnabled) loadHooker(QQTabletHooker)
                 else YLog.warn("QQTablet: disabled by settings")
             }
         }

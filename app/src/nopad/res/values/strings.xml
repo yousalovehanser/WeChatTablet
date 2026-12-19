@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WeChatTablet 去平板版</string>
+    <string name="xposed_desc">去平板版：不做平板伪装，仅保留设备指纹替换 / 风控对抗 / 设置入口</string>
+</resources>

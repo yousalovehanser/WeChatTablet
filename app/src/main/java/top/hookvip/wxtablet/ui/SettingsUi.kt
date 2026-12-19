@@ -38,7 +38,8 @@ class SettingsUi(
 
     private val dark: Boolean = dark
 
-    private val supportsWeChat = !BuildConfig.APPLICATION_ID.endsWith(".qq")
+    private val supportsTablet = BuildConfig.FLAVOR != "nopad"
+    private val supportsWeChat = !BuildConfig.APPLICATION_ID.endsWith(".qq") && supportsTablet
     private val supportsQq = BuildConfig.APPLICATION_ID != "top.hookvip.wxtablet"
 
     private lateinit var root: LinearLayout
@@ -85,11 +86,19 @@ class SettingsUi(
 
         if (supportsQq) {
             section("QQ")
-            switchRow(
-                ModuleConfig.KEY_QQ_TABLET, ModuleConfig.DEF_QQ_TABLET,
-                "QQ 平板模式",
-                "伪装成平板客户端（界面 + :MSF 认证双路径），手机端不会被顶号。"
-            )
+            if (supportsTablet) {
+                switchRow(
+                    ModuleConfig.KEY_STRIP_TABLET, ModuleConfig.DEF_STRIP_TABLET,
+                    "去掉平板模式",
+                    "一键不做平板伪装（微信/QQ 都按手机客户端走），设备指纹替换、风控对抗、设置入口照常生效。" +
+                        " 开了它下面的「QQ 平板模式」就不起作用；等于只想用其它功能、不想让 QQ 变平板时打开。"
+                )
+                switchRow(
+                    ModuleConfig.KEY_QQ_TABLET, ModuleConfig.DEF_QQ_TABLET,
+                    "QQ 平板模式",
+                    "伪装成平板客户端（界面 + :MSF 认证双路径），手机端不会被顶号。只想去掉平板伪装时，把这一项关掉即可（风控/指纹/入口仍生效）。"
+                )
+            }
             switchRow(
                 ModuleConfig.KEY_QQ_SETTINGS_ENTRY, ModuleConfig.DEF_QQ_SETTINGS_ENTRY,
                 "在 QQ 设置页显示模块入口",
